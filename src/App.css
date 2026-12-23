@@ -54,3 +54,35 @@ a:active {
   text-decoration: none;
 
 }
+
+
+
+
+/* Scrollbars */
+
+::-webkit-scrollbar {
+
+  width: 1rem; 
+  height: auto;
+
+}
+ 
+::-webkit-scrollbar-track {
+
+  background: rgb(255, 255, 255, 0.25); 
+  border-left: 0.1rem solid black;
+  border-bottom: 0.1rem solid black; 
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+}
+
+::-webkit-scrollbar-thumb {
+
+  border-radius: 10000px;
+
+  background-color: rgb(255, 255, 255, 0.75);
+  border-left: 0.25rem solid black;
+  border-bottom: 0.25rem solid black;
+  box-shadow: 0 0 0.5rem 0.25rem rgb(124, 0, 126, 0.5);
+
+}

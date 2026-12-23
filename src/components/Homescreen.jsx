@@ -2,6 +2,8 @@ import { useState } from 'react';
 
 import CSVUpload from './FlagComponents/CSVUpload.jsx';
 
+import { useCleanedList } from "../providers/CleanedList/UseCleanedList.jsx";
+
 import list from "../assets/images/clipboard.png";
 
 import './Homescreen.css';
@@ -9,8 +11,9 @@ import './Homescreen.css';
 
 function Homescreen() {
 
+    const {CleanedList, setCleanedList} = useCleanedList();
+
     const [upload, setUpload] = useState(false);
-    const [cleanedFile, setCleanedFile] = useState({});
     const [checkedItems, setCheckedItems] = useState([]);
 
 
@@ -25,13 +28,13 @@ function Homescreen() {
             setCheckedItems(prev => prev.filter(item => item !== key));
 
         }
-        
+
     }
 
 
     const removeElements = () => {
 
-        setCleanedFile(prev =>
+        setCleanedList(prev =>
             Object.fromEntries(
                 Object.entries(prev).filter(([key]) => !checkedItems.includes(key))
             )
@@ -42,9 +45,9 @@ function Homescreen() {
     }
 
 
-    const downloadFile = (array) => {
+    const downloadFile = (dict) => {
 
-        const content = array.map(item => item.join(",")).join("\n");
+        const content = Object.values(dict).map(item => item.join(",")).join("\n");
 
         const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
 
@@ -67,7 +70,6 @@ function Homescreen() {
         {upload &&
 
             <CSVUpload
-                setCleanedFile = {setCleanedFile}
                 setUpload = {setUpload}
             />
 
@@ -79,7 +81,7 @@ function Homescreen() {
                 <button className = "buttonActive" onClick = {() => setUpload(true)}>Upload Files to Filter</button>
             </div>
 
-            {Object.entries(cleanedFile).length === 0 ? (
+            {Object.entries(CleanedList).length === 0 ? (
 
                 <div className = "emptyCheckList">
                     <h1>
@@ -91,14 +93,16 @@ function Homescreen() {
             ) : (
 
                 <div className = "checkList">
-                    {Object.entries(cleanedFile).map(([key, item]) => (
-                        <label key={key} status = {checkedItems.includes(key)} className  = "checkListItem" onClick = {() => check(key)}>
+                    {Object.entries(CleanedList).map(([key, item]) => (
+                        <label key={key} className  = "checkListItem">
                             <input
+                                checked = {checkedItems.includes(key)}
                                 type = "checkbox"
+                                onChange = {() => check(key)}
                             >
                             </input>
-                            {cleanedFile[key].map((innerItem, innerIndex) => (
-                                <h2>{innerItem}</h2>
+                            {CleanedList[key].map((innerItem, innerIndex) => (
+                                <h2 key = {innerIndex}>{innerItem}</h2>
                             ))}
                         </label>
                     ))}
@@ -106,7 +110,7 @@ function Homescreen() {
 
             )}
             
-            {Object.entries(cleanedFile).length > 0 ? (
+            {Object.entries(CleanedList).length > 0 ? (
 
                 <div className="buttonRowHome">
 
@@ -120,8 +124,8 @@ function Homescreen() {
 
                     )}
 
-                    <button className = "buttonActive" onClick ={() => downloadFile(cleanedFile)}> Download Filtered .CSV </button>
-                    <button className = "buttonActive"> Clear List </button>
+                    <button className = "buttonActive" onClick ={() => downloadFile(CleanedList)}> Download Filtered .CSV </button>
+                    <button className = "buttonActive" onClick = {() => setCleanedList({})}> Clear List </button>
                 </div>
 
             ) : (

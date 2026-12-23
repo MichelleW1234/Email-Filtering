@@ -1,7 +1,10 @@
 import { useState } from 'react';
 import './CSVUpload.css';
+import { useCleanedList } from '../../providers/CleanedList/UseCleanedList';
 
-function CSVUpload({setCleanedFile, setUpload}) {
+function CSVUpload({setUpload}) {
+
+  const {setCleanedList} = useCleanedList();
 
   const [filtered, setFiltered] = useState([]);
   const [filterer, setFilterer] = useState([]);
@@ -49,7 +52,7 @@ function CSVUpload({setCleanedFile, setUpload}) {
                             );
     const filteredDict = Object.fromEntries(filteredArray.map((item, index) => [index, item]));
 
-    setCleanedFile(filteredDict);
+    setCleanedList(filteredDict);
     setUpload(false);
 
   }
