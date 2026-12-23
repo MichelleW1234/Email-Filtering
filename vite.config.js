@@ -3,6 +3,6 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/deployed_portfolio/',
+  base: '/Email-Filtering/',
   plugins: [react()],
 })
