@@ -1,0 +1,56 @@
+html {
+
+  font-size: 100%;
+
+}
+
+
+body{
+
+  user-select: none;
+
+  /*For fallback:*/
+  background-color: rgb(255, 192, 253);
+  
+}
+
+
+* {
+
+  font-family: monospace;
+
+  -webkit-user-drag: none;
+
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+  word-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  
+}
+
+
+a,
+button {
+
+  text-align: center;
+  cursor: pointer;
+
+}
+
+
+a:link,
+a:visited,
+a:hover,
+a:active {
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  text-decoration: none;
+
+}

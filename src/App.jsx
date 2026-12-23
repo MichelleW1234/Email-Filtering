@@ -1,13 +1,20 @@
-import { useState } from 'react';
+import {HashRouter} from "react-router-dom";
+
+import Homescreen from "./components/Homescreen.jsx";
+
 import './App.css';
 
 function App() {
 
   return (
-    <div>
 
-    </div>
+    <HashRouter>
+      <Homescreen/>
+    </HashRouter>
+
+
   )
+
 }
 
 export default App

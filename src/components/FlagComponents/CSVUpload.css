@@ -1,0 +1,143 @@
+
+.screenFloatingFlag{
+
+  width: 100%;
+  height: 100vh;
+  min-width: 64rem;
+  min-height: 40rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow-y: auto;
+
+  padding: 5rem;
+  gap: 5rem;
+
+  background-color: rgb(17, 0, 130, 0.75);
+
+}
+
+.filteringContainer{
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10rem;
+
+}
+
+.filteringListContainer{
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 3rem;
+    padding: 6rem;
+    border-radius: 25px;
+
+    background-color: rgb(217, 211, 255);
+    border-top: none;
+    border-right: none;
+    border-left: 0.75rem solid rgb(34, 0, 255);
+    border-bottom: 0.75rem solid rgb(34, 0, 255);
+
+}
+
+
+.buttonRowFloating{
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6rem;
+
+}
+
+.fileUploader{
+
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+
+    padding: 2rem;
+
+}
+
+
+.fileUploader[type="file"]::file-selector-button{
+
+    padding: 2rem 4rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    margin-right: 100%;
+
+    font-family: monospace;
+
+    background-color: rgb(133, 166, 255);
+    border-top: none;
+    border-right: none;
+    border-left: 0.5rem solid rgb(0, 33, 125);
+    border-bottom: 0.5rem solid rgb(0, 33, 125);
+
+    transition: transform 0.3s ease;
+
+}
+
+.fileUploader[type="file"]::file-selector-button:hover{
+
+    transform: scale(1.15);
+
+}
+
+
+
+
+.buttonFloatingActive{
+
+    padding: 2rem 4rem;
+    border-radius: 10px;
+
+    background-color: rgb(196, 242, 255);
+    border-top: none;
+    border-right: none;
+    border-left: 0.5rem solid rgb(0, 200, 255);
+    border-bottom: 0.5rem solid rgb(0, 200, 255);
+
+    transition: transform 0.3s ease;
+
+}
+
+.buttonFloatingActive:hover{
+
+    transform: scale(1.15);
+
+}
+
+
+
+.buttonFloatingInactive{
+
+    padding: 2rem 4rem;
+    border-radius: 10px;
+
+    background-color: rgb(109, 135, 142);
+
+    border-top: none;
+    border-right: none;
+    border-left: 0.5rem solid black;
+    border-bottom: 0.5rem solid black;
+
+}
