@@ -64,7 +64,7 @@ function CSVUpload({setUpload}) {
         <div className='filteringListContainer'>
           <h1>Unfiltered List:</h1>
           <label>
-            <h2>Choose CSV File</h2>
+            <h2>Accepts CSV files:</h2>
             <input
                 className='fileUploader'
                 type="file"
@@ -77,7 +77,7 @@ function CSVUpload({setUpload}) {
         <div className='filteringListContainer'>
           <h1>List to Filter With:</h1>
           <label>
-            <h2>Choose CSV File</h2>
+            <h2>Accepts CSV files:</h2>
             <input
               className='fileUploader'
               type="file"

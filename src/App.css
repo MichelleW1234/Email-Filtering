@@ -32,6 +32,33 @@ body{
 }
 
 
+h1 {
+
+  font-size: calc(1rem*1.5);
+
+}
+
+h2 {
+
+  font-size: calc(1rem);
+
+}
+
+
+h3,
+a,
+button,
+input,
+textarea,
+select,
+label,
+p {
+
+  font-size: calc(1rem*0.75);
+
+}
+
+
 a,
 button {
 

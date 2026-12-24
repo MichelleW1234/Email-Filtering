@@ -8,10 +8,10 @@
   flex-direction: column;
   overflow-y: auto;
   align-items: center;
+  justify-content: space-between;
   position: relative;
 
-  padding: 5rem;
-  gap: 5rem;
+  padding: 2rem;
 
 }
 
@@ -22,16 +22,17 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
 
-    gap: 6rem;
-    padding: 3rem;
-    border-radius: 25px;
+    gap: 3rem;
+    padding: 1rem 2rem;
+    border-radius: 15px;
 
     background-color: rgb(128, 236, 255);
     border-top: none;
     border-right: none;
-    border-left: 0.75rem solid rgb(0, 106, 124);
-    border-bottom: 0.75rem solid rgb(0, 106, 124);
+    border-left: 0.5rem solid rgb(0, 106, 124);
+    border-bottom: 0.5rem solid rgb(0, 106, 124);
 
 }
 
@@ -39,15 +40,15 @@
 
 .buttonActive{
 
-    padding: 2rem 4rem;
-    border-radius: 10px;
+    padding: 1rem 2rem;
+    border-radius: 5px;
 
     background-color: rgb(133, 166, 255);
 
     border-top: none;
     border-right: none;
-    border-left: 0.5rem solid rgb(0, 33, 125);
-    border-bottom: 0.5rem solid rgb(0, 33, 125);
+    border-left: 0.25rem solid rgb(0, 33, 125);
+    border-bottom: 0.25rem solid rgb(0, 33, 125);
 
     transition: transform 0.3s ease;
 
@@ -61,15 +62,15 @@
 
 .buttonInactive{
 
-    padding: 2rem 4rem;
-    border-radius: 10px;
+    padding: 1rem 2rem;
+    border-radius: 5px;
 
     background-color: rgb(68, 86, 133);
 
     border-top: none;
     border-right: none;
-    border-left: 0.5rem solid black;
-    border-bottom: 0.5rem solid black;
+    border-left: 0.25rem solid black;
+    border-bottom: 0.25rem solid black;
 
 }
 
@@ -80,17 +81,17 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
 
-    gap: 5rem;
-    padding: 5rem;
-    border-radius: 25px;
+    border-radius: 15px;
+    padding: 4rem;
+    gap: 2rem;
 
-    border: 0.5rem dashed rgb(133, 133, 255);
+    border: 0.25rem dashed rgb(133, 133, 255);
 
     img{
 
-        height: 75%;
+        height: 80%;
 
     }
 
@@ -112,12 +113,11 @@
 
 .checkListItem{
 
-     display: flex;
+    display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
 
     gap: 1rem;
-
 
 }
